@@ -7,22 +7,22 @@ const smooth = (a, b, x) => { x = clamp((x - a) / (b - a), 0, 1); return x * x *
 const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const rng = s => () => { s = s + 0x6D2B79F5 | 0; let t = Math.imul(s ^ s >>> 15, 1 | s); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
 
-// One colour leads: the tree. Everything around it stays soft: sage, mist, ivory and a tint of that tree.
-const COLORS = { red: '#ab4a3e', gold: '#c9a766', pink: '#d3a09e', violet: '#8f7f9f', blue: '#7891a3', leaf: '#7f977a' }, RIBBON = '#e6dcc8';
-const QUIET = ['#e9e5da', '#e2d7c3', '#bcc9d0'], HONEY = '#dfbc76', TAUPE = '#5c4d45';
+// One colour leads: the tree. The garden around it stays fresh but soft, with sunny yellow and pale blue as small accents.
+const COLORS = { red: '#bd3f31', gold: '#dca64c', pink: '#e38ea1', violet: '#8970bc', blue: '#5a8dbb', leaf: '#609971' }, RIBBON = '#ecdfc6';
+const QUIET = ['#efebdf', '#f0dba6', '#93abe0', '#efc251'], HONEY = '#edc059', TAUPE = '#5c4d45';
 
 const TREES = {
-  flame:  { petals: ['#b5655a', '#c98a7d', '#a2564c'], eye: '#dfc38c', leaves: ['#71836b', '#86957c', '#5e7061'], bark: '#7d6b5e', tint: ['#dcb5ab', '#c98b7e'] },
-  jarul:  { petals: ['#9a88b3', '#b5a6c9', '#8573a0'], eye: '#dfcf9c', leaves: ['#728571', '#889a85', '#607263'], bark: '#77675c', tint: ['#cdc2da', '#a898bd'] },
-  golden: { petals: ['#d3ab4f', '#dfc07a', '#c2963d'], eye: '#a87838', leaves: ['#7f8f69', '#94a37b', '#6c7c5d'], bark: '#7f6f60', tint: ['#e3d3a5', '#cfb26c'], droop: true },
-  cherry: { petals: ['#e2b3bd', '#ecd6d8', '#d495a4'], eye: '#ab6474', leaves: ['#7f9877', '#97ab8a', '#6d876a'], bark: '#6d5c53', tint: ['#e6ccd0', '#d3a3ae'] },
-  fir:    { petals: ['#ab4a3e', '#e6dfd2', '#bd6457'], eye: '#dcb970', leaves: ['#466a5b', '#5a7b6b', '#3a594d'], bark: '#6f5f52', tint: ['#e2d7c3', '#b9675a'], fir: true }
+  flame:  { petals: ['#c4594a', '#db7e67', '#af4a3f'], eye: '#e7c778', leaves: ['#648861', '#7b9d6d', '#51735c'], bark: '#7e6556', tint: ['#f2b9a6', '#e27f68'] },
+  jarul:  { petals: ['#9f7fc0', '#ba9ed4', '#8769ae'], eye: '#e7d38c', leaves: ['#64876a', '#7c9e7e', '#53745e'], bark: '#786357', tint: ['#d9c5f0', '#ab8edb'] },
+  golden: { petals: ['#deb141', '#e7c66c', '#d09a31'], eye: '#b6772c', leaves: ['#72915e', '#89a66c', '#5f7e56'], bark: '#7f6b5a', tint: ['#f4dd94', '#e8ba4e'], droop: true },
+  cherry: { petals: ['#ebafbf', '#f2d4da', '#df8ea6'], eye: '#b4576f', leaves: ['#759a6e', '#8fad80', '#638963'], bark: '#6a554c', tint: ['#f7cfda', '#ec9cb3'] },
+  fir:    { petals: ['#ba4335', '#ece4d7', '#cc5e4e'], eye: '#e5be62', leaves: ['#3b6b59', '#4d7d68', '#305a4c'], bark: '#6f5a4b', tint: ['#f1e3c6', '#d2604f'], fir: true }
 };
 
 const SKIES = {
-  day:   { top: '#a9c2c9', mid: '#c5d8da', hor: '#f2f3ec', deep: '#8fb0b0', shal: '#bdd2ca', sun: '#fff6e6', sunI: 2.5, hs: '#eef3f3', hg: '#b3b39c', hI: 1.75, glow: 0, stars: 0, dir: [6, 11, 7] },
-  dusk:  { top: '#9d97ab', mid: '#c4aeb4', hor: '#efdccc', deep: '#b6acb6', shal: '#d6c6be', sun: '#ffe0c8', sunI: 2.3, hs: '#e8dee4', hg: '#a89c93', hI: 1.45, glow: .5, stars: .12, dir: [-9, 6, 6] },
-  night: { top: '#10161e', mid: '#202c38', hor: '#465768', deep: '#18222c', shal: '#3d4f5c', sun: '#cfd9e6', sunI: 1.35, hs: '#93a4b9', hg: '#3a444d', hI: 1.4, glow: 1, stars: 1, dir: [5, 11, 5] }
+  day:   { top: '#96c4d2', mid: '#b8dade', hor: '#f1f5e9', deep: '#77afb2', shal: '#acd6c9', sun: '#fff5e0', sunI: 2.6, hs: '#eaf4f7', hg: '#abb48b', hI: 1.75, glow: 0, stars: 0, dir: [6, 11, 7] },
+  dusk:  { top: '#9189b1', mid: '#d1a3b2', hor: '#fad7bd', deep: '#aea2c1', shal: '#e3bcb3', sun: '#ffd8b7', sunI: 2.4, hs: '#ead6ec', hg: '#a7938b', hI: 1.45, glow: .5, stars: .15, dir: [-9, 6, 6] },
+  night: { top: '#0e1525', mid: '#1b2d45', hor: '#3f5a72', deep: '#132236', shal: '#365366', sun: '#c7d7f1', sunI: 1.4, hs: '#8ba2c6', hg: '#35434f', hI: 1.45, glow: 1, stars: 1, dir: [5, 11, 5] }
 };
 
 let renderer, scene, cam, canvas, sun, hemi, W = 1, H = 1, inset = { l: 0, r: 0, t: 0, b: 0 }, insetTo = inset;
@@ -108,7 +108,7 @@ const R = 6.6;
 const ground = (x, z) => { const r = Math.hypot(x, z); return lerp(.62, -.42, smooth(R * .45, R * 1.1, r)) + .07 * Math.sin(x * 1.3 + 1) * Math.cos(z * 1.1) * smooth(8, 3, r); };
 
 function buildIsland() {
-  const g = new T.RingGeometry(.01, R * 1.16, 96, 26).rotateX(-Math.PI / 2), P = g.attributes.position, c = [], a = C('#84976b'), b = C('#9bab7e'), s = C('#d3c9ae'), m = C();
+  const g = new T.RingGeometry(.01, R * 1.16, 96, 26).rotateX(-Math.PI / 2), P = g.attributes.position, c = [], a = C('#7a9c60'), b = C('#94b171'), s = C('#d8caa2'), m = C();
   for (let i = 0; i < P.count; i++) {
     const x = P.getX(i), z = P.getZ(i), r = Math.hypot(x, z), wob = .25 * Math.sin(Math.atan2(z, x) * 5) + .15 * Math.sin(Math.atan2(z, x) * 11);
     P.setY(i, ground(x, z)); m.copy(a).lerp(b, .5 + .5 * Math.sin(x * 1.7) * Math.cos(z * 1.9)).lerp(s, smooth(R * .93, R * 1.0, r + wob)); c.push(m.r, m.g, m.b);
@@ -121,7 +121,7 @@ function buildIsland() {
   bl.setAttribute('position', new T.Float32BufferAttribute([-.026, 0, 0, .026, 0, 0, .017, .15, .02, -.017, .15, .02, 0, .3, .07], 3));
   bl.setAttribute('normal', new T.Float32BufferAttribute([0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0], 3));
   bl.setAttribute('color', new T.Float32BufferAttribute([.68, .72, .62, .68, .72, .62, .94, .96, .89, .94, .96, .89, 1.14, 1.13, 1.02], 3)); bl.setIndex([0, 1, 2, 0, 2, 3, 3, 2, 4]); twoFaced(bl);
-  const gm = new T.InstancedMesh(bl, windy(lam(), 'p.y*.13'), N), o = new T.Object3D(), gc = ['#8a9b70', '#9bab80', '#a8b68e', '#7b8f66'];
+  const gm = new T.InstancedMesh(bl, windy(lam(), 'p.y*.13'), N), o = new T.Object3D(), gc = ['#7e9e62', '#92b070', '#a1bc7e', '#6e915c'];
   for (let i = 0; i < N; i++) {
     const d = Math.sqrt(r()) * R * .95, th = r() * TAU, x = Math.cos(th) * d, z = Math.sin(th) * d;
     o.position.set(x, ground(x, z) - .02, z); o.rotation.set(0, r() * TAU, 0); o.scale.set(1, .5 + r() * .75, 1); o.updateMatrix(); gm.setMatrixAt(i, o.matrix); gm.setColorAt(i, C(gc[r() * 4 | 0]));
@@ -156,10 +156,10 @@ function buildIsland() {
   const pad = new T.CircleGeometry(1, 20, .25, TAU - .5).rotateX(-Math.PI / 2), pads = new T.InstancedMesh(pad, new T.MeshLambertMaterial({ color: '#ffffff', side: T.DoubleSide }), 64), spots = [];
   for (let i = 0; i < 64; i++) {
     const g0 = i % 9, th = g0 / 9 * TAU + .5 + (r() - .5) * .5, d = 8.1 + (g0 * 37 % 5) * .95 + r() * 1.5, s = .26 + r() * .36;
-    o.position.set(Math.cos(th) * d, -.145 + i * .0004, Math.sin(th) * d); o.rotation.set(0, r() * TAU, 0); o.scale.set(s, 1, s); o.updateMatrix(); pads.setMatrixAt(i, o.matrix); pads.setColorAt(i, C(['#80987f', '#93a98d', '#71896f'][i % 3])); if (i % 3 === 0) spots.push(o.position.clone());
+    o.position.set(Math.cos(th) * d, -.145 + i * .0004, Math.sin(th) * d); o.rotation.set(0, r() * TAU, 0); o.scale.set(s, 1, s); o.updateMatrix(); pads.setMatrixAt(i, o.matrix); pads.setColorAt(i, C(['#699b73', '#7eac7d', '#5b8967'][i % 3])); if (i % 3 === 0) spots.push(o.position.clone());
   }
   scene.add(pads);
-  const lil = new T.InstancedMesh(flowerGeo([{ n: 8, len: .42, w: .1, a: .35, curl: .5, col: '#dcbdb6', in: '#ece4d8' }, { n: 7, len: .34, w: .09, a: .8, curl: .5, off: .5, col: '#e6d8cd', in: '#ece6da' }], HONEY, .08), lam(), spots.length);
+  const lil = new T.InstancedMesh(flowerGeo([{ n: 8, len: .42, w: .1, a: .35, curl: .5, col: '#eaadb7', in: '#f3e6dc' }, { n: 7, len: .34, w: .09, a: .8, curl: .5, off: .5, col: '#f1d0d1', in: '#f3eadd' }], HONEY, .08), lam(), spots.length);
   spots.forEach((p, i) => { o.position.copy(p).y += .03; o.rotation.set(0, i, 0); o.scale.setScalar(.75 + r() * .45); o.updateMatrix(); lil.setMatrixAt(i, o.matrix); lil.setColorAt(i, C(i % 4 ? '#ffffff' : '#f3e9d6')); });
   scene.add(lil);
 }
@@ -201,7 +201,7 @@ function buildTree(name) {
     const tiers = 7;
     for (let i = 0; i < tiers; i++) {
       const u = i / (tiers - 1), y = lerp(1.35, 5.25, Math.pow(u, .92)), rad = lerp(2.35, .5, u), h = lerp(1.35, 1.0, u);
-      inner.push([new T.ConeGeometry(rad * .84, h, 18, 1, true), S.leaves[2], at(0, y + h * .42, 0)], [new T.CircleGeometry(rad * .84, 18), '#2f4a41', at(0, y + h * -.07, 0, Math.PI / 2)]);
+      inner.push([new T.ConeGeometry(rad * .84, h, 18, 1, true), S.leaves[2], at(0, y + h * .42, 0)], [new T.CircleGeometry(rad * .84, 18), '#234a3d', at(0, y + h * -.07, 0, Math.PI / 2)]);
       for (let k = 0, n = 1150 * Math.pow(rad / 2.35, 1.5) + 120; k < n; k++) {
         const v = Math.pow(r(), .75), a = r() * TAU, rr = rad * lerp(.08, 1, v) * (1 + .05 * Math.sin(a * 9 + i)), yy = y + h * (1 - v) * .86 - .1 * v, dir = V(Math.cos(a) * .9, -.28 - r() * .25, Math.sin(a) * .9).normalize();
         o.position.set(Math.cos(a) * rr * .92, yy, Math.sin(a) * rr * .92); o.quaternion.setFromUnitVectors(V(1, 0, 0), dir); o.scale.set(.3 + r() * .16, .3, .16); o.updateMatrix(); leafAt.push(o.matrix.clone());
@@ -210,7 +210,7 @@ function buildTree(name) {
       if (u < .85) for (let k = 0; k < 14; k++) { const a = (k + i * .5) / 14 * TAU; hang.push({ p: V(Math.cos(a) * rad * .98, y - .12, Math.sin(a) * rad * .98), s: r() }); }
       for (let k = 0; k < 14; k++) { const a = r() * TAU, v = .6 + r() * .25; perch.push({ p: V(Math.cos(a) * rad * v, y + h * (1 - v) * .86 + .12, Math.sin(a) * rad * v), n: V(Math.cos(a), .7, Math.sin(a)).normalize(), s: r() }); }
     }
-    const star = new T.Mesh(flowerGeo([{ n: 6, len: .62, w: .15, a: .1, curl: .1, col: '#d3ab5a', in: '#ecdcae' }, { n: 6, len: .42, w: .12, a: .5, curl: .2, off: .5, col: '#dfc687' }], '#bd8f46', .12), lam({ emissive: '#6b5228' })); star.rotation.x = Math.PI / 2; star.position.set(0, 6.42, 0); g.add(star); tree = { star };
+    const star = new T.Mesh(flowerGeo([{ n: 6, len: .62, w: .15, a: .1, curl: .1, col: '#e6b444', in: '#f5e1a4' }, { n: 6, len: .42, w: .12, a: .5, curl: .2, off: .5, col: '#ecce7c' }], '#d08f35', .12), lam({ emissive: '#8a631c' })); star.rotation.x = Math.PI / 2; star.position.set(0, 6.42, 0); g.add(star); tree = { star };
   } else {
     const cl = [], fork = 1.55; tree = {};
     const n1 = 7; for (let i = 0; i < n1; i++) { const a = i / n1 * TAU + .35 * (r() - .5), d = 1.75 + r() * .55; cl.push({ c: V(Math.cos(a) * d, 3.5 + r() * .75, Math.sin(a) * d), r: 1.12 + r() * .28 }); }
@@ -248,7 +248,7 @@ function buildTree(name) {
   for (const G of gifts.values()) if (G.kind === 'lantern' || G.kind === 'butterfly') place(G);
 }
 // Dress the meadow and the loose butterflies to match the tree.
-const wingFor = i => { const [pale, deep] = TREES[style].tint; return ['#cbbfab', deep, '#d3ccbd', pale, '#cbbfab', '#a3b2bc', deep][i % 7]; };
+const wingFor = i => { const [pale, deep] = TREES[style].tint; return ['#d6c8ac', deep, '#d9a63f', pale, '#6fa2d2', '#dcd5c4', deep][i % 7]; };
 function paint() {
   const pal = [...QUIET, ...TREES[style].tint].map(C);
   for (const [m] of meadow) { m.userData.role.forEach((k, i) => m.setColorAt(i, pal[k])); m.instanceColor.needsUpdate = true; }
@@ -263,16 +263,16 @@ function groundSlots() {
 }
 
 function buildMeadow() {
-  const kinds = [ // cols: 0 white, 1 ivory, 2 mist, 3 pale tint, 4 deep tint
+  const kinds = [ // cols: 0 white, 1 butter, 2 pale blue, 3 sunny yellow, 4 pale tint, 5 deep tint
     { h: .5, n: 110, s: .17, cols: [0, 0, 1], geo: flowerGeo([{ n: 11, len: 1, w: .17, a: .15, curl: -.2, col: '#ffffff' }], HONEY, .3) },
-    { h: .62, n: 80, s: .2, cols: [3, 4, 1], geo: flowerGeo([{ n: 6, len: 1.1, w: .42, a: 1.05, curl: .55, col: '#ffffff', fold: .1 }], HONEY, .16) },
-    { h: .56, n: 90, s: .2, cols: [0, 3, 1, 3], geo: flowerGeo([{ n: 8, len: 1, w: .33, a: .25, curl: .1, col: '#ffffff', in: '#dccfc4' }], HONEY, .24) },
+    { h: .62, n: 80, s: .2, cols: [4, 5, 3], geo: flowerGeo([{ n: 6, len: 1.1, w: .42, a: 1.05, curl: .55, col: '#ffffff', fold: .1 }], HONEY, .16) },
+    { h: .56, n: 90, s: .2, cols: [0, 4, 5, 4], geo: flowerGeo([{ n: 8, len: 1, w: .33, a: .25, curl: .1, col: '#ffffff', in: '#e2cfc6' }], HONEY, .24) },
     { h: .34, n: 120, s: .1, cols: [2, 2, 0], geo: flowerGeo([{ n: 5, len: 1, w: .42, a: .2, curl: 0, col: '#ffffff' }], HONEY, .22, 2) }
   ];
   const r = rng(77), o = new T.Object3D(), stem = new T.CylinderGeometry(.013, .018, 1, 4).translate(0, .5, 0), patches = Array.from({ length: 15 }, (_, i) => { const a = i / 15 * TAU + r() * .3, d = 3.2 + r() * 2.5; return [Math.cos(a) * d, Math.sin(a) * d, i % 4]; });
   heads = []; const keep = [...slots.box.slice(0, 16), ...slots.flower.slice(0, 16)];
   meadow = kinds.map((k, ki) => {
-    const hm = new T.InstancedMesh(k.geo, windy(lam(), 'w.y*.045'), k.n), sm = new T.InstancedMesh(stem, windy(new T.MeshLambertMaterial({ color: '#7f9566' }), 'w.y*.045'), k.n), own = patches.filter(p => p[2] === ki); hm.userData.role = new Uint8Array(k.n);
+    const hm = new T.InstancedMesh(k.geo, windy(lam(), 'w.y*.045'), k.n), sm = new T.InstancedMesh(stem, windy(new T.MeshLambertMaterial({ color: '#69955b' }), 'w.y*.045'), k.n), own = patches.filter(p => p[2] === ki); hm.userData.role = new Uint8Array(k.n);
     for (let i = 0; i < k.n; i++) {
       let x, z, d, tries = 0; do { const p = own[r() * own.length | 0], a = r() * TAU, u = r() * 1.15; if (r() < .72) { x = p[0] + Math.cos(a) * u; z = p[1] + Math.sin(a) * u; } else { const e = 2 + r() * 4.1; x = Math.cos(a) * e; z = Math.sin(a) * e; } d = Math.hypot(x, z); } while (d > R * .93 || d < 1.7 || (++tries < 40 && keep.some(k => Math.hypot(k.p.x - x, k.p.z - z) < .46)));
       const h = k.h * (.65 + r() * .6), y = ground(x, z), tx = (r() - .5) * .16, tz = (r() - .5) * .16;
@@ -337,19 +337,19 @@ const hitMat = new T.MeshBasicMaterial({ visible: false }), hitGeo = new T.Spher
 const bow = (col, y) => { const o = []; for (const s of [-1, 1]) o.push([new T.TorusGeometry(.1, .032, 6, 14), col, at(s * .1, y + .075, 0, 0, .5 * s, s * -.45, 1.15, .8, 1.3)], [new T.BoxGeometry(.05, .012, .2), col, at(s * .07, y + .012, .1, .1, s * .5, 0)]); o.push([new T.SphereGeometry(.05, 8, 6), col, at(0, y + .05, 0)]); return o; };
 const bloomRings = (o, col) => { const a = C(col), pale = a.clone().lerp(C('#fff'), .62).getStyle(), deep = a.clone().getStyle(); return [
   { n: 9, len: .46, w: .135, a: lerp(1.3, .12, o), curl: lerp(.62, .35, o), col: deep, in: pale }, { n: 8, len: .4, w: .125, a: lerp(1.36, .55, o), curl: lerp(.6, .4, o), off: .5, col: a.clone().lerp(C('#fff'), .18).getStyle(), in: pale },
-  { n: 6, len: .31, w: .1, a: lerp(1.4, .95, o), curl: lerp(.55, .35, o), col: a.clone().lerp(C('#fff'), .36).getStyle(), in: '#ece6da' }]; };
+  { n: 6, len: .31, w: .1, a: lerp(1.4, .95, o), curl: lerp(.55, .35, o), col: a.clone().lerp(C('#fff'), .36).getStyle(), in: '#f3eadd' }]; };
 function makeGift(d) {
   const col = COLORS[d.color] || COLORS.red, rib = RIBBON, g = new T.Group(), G = { id: d.id, kind: d.kind, g, k: 0, to: d.opened ? 1 : 0, born: 0, h: .5, hr: .5, data: d };
   if (d.kind === 'box') {
     const r = rng(d.slot * 7 + 5), w = .5 + r() * .14, h = .36 + r() * .2, L = w + .06, rw = .095;
-    const body = new T.Mesh(merged([[new T.BoxGeometry(w, h, w), col, at(0, h / 2, 0)], [new T.BoxGeometry(rw, h * .995, w + .014), rib, at(0, h / 2, 0)], [new T.BoxGeometry(w + .014, h * .995, rw), rib, at(0, h / 2, 0)], [new T.PlaneGeometry(w * .86, w * .86), '#eee4cf', at(0, h + .002, 0, -Math.PI / 2)]]), boxMat);
+    const body = new T.Mesh(merged([[new T.BoxGeometry(w, h, w), col, at(0, h / 2, 0)], [new T.BoxGeometry(rw, h * .995, w + .014), rib, at(0, h / 2, 0)], [new T.BoxGeometry(w + .014, h * .995, rw), rib, at(0, h / 2, 0)], [new T.PlaneGeometry(w * .86, w * .86), '#f5e8c6', at(0, h + .002, 0, -Math.PI / 2)]]), boxMat);
     const lid = new T.Mesh(merged([[new T.BoxGeometry(L, .1, L), C(col).multiplyScalar(1.12).getStyle(), at(0, .05, 0)], [new T.BoxGeometry(rw, .104, L + .014), rib, at(0, .05, 0)], [new T.BoxGeometry(L + .014, .104, rw), rib, at(0, .05, 0)], ...bow(rib, .1)]), boxMat);
     lid.position.y = h; const posy = new T.Group(); for (let i = 0; i < 4; i++) { const f = new T.Mesh(blossom(i % 2 ? QUIET[0] : col, HONEY), lam()); f.scale.setScalar(.15); f.position.set(Math.cos(i * 1.7) * .11, h + .05 + i * .035, Math.sin(i * 1.7) * .11); f.rotation.set(Math.sin(i * 1.7) * .6, 0, -Math.cos(i * 1.7) * .6); posy.add(f); }
     g.add(body, lid, posy); g.rotation.y = r() * 1.6 - .8; G.h = h * .7; G.hr = .46;
     G.pose = k => { const e = smooth(0, 1, k); lid.position.set(L * .72 * e, h + Math.sin(e * Math.PI) * .75 - e * (h - .27), 0); lid.rotation.z = -1.12 * e; posy.scale.setScalar(Math.max(.001, smooth(.45, 1, k))); };
   } else if (d.kind === 'flower') {
     const a = flowerGeo(bloomRings(0, col), HONEY, .07, 5), b = flowerGeo(bloomRings(1, col), HONEY, .07, 5); a.morphAttributes.position = [b.attributes.position]; a.morphAttributes.normal = [b.attributes.normal];
-    const head = new T.Mesh(a, lam()), hgt = .82, st = new T.Mesh(merged([[limb([V(0, -.05, 0), V(.05, .4, .02), V(0, hgt, 0)], .026, .02, 8, 6), '#7f9566'], ...[0, 2.4].map(t => [flowerGeo([{ n: 1, len: .48, w: .085, a: .9, curl: -1, col: '#98ab7f', in: '#7f9566' }], null, .02, 5), '#8aa070', at(.03, .12 + t * .04, 0, 0, t, 0)])]), lam());
+    const head = new T.Mesh(a, lam()), hgt = .82, st = new T.Mesh(merged([[limb([V(0, -.05, 0), V(.05, .4, .02), V(0, hgt, 0)], .026, .02, 8, 6), '#69955b'], ...[0, 2.4].map(t => [flowerGeo([{ n: 1, len: .48, w: .085, a: .9, curl: -1, col: '#82af6f', in: '#69955b' }], null, .02, 5), '#75a263', at(.03, .12 + t * .04, 0, 0, t, 0)])]), lam());
     head.position.y = hgt; head.rotation.x = .3; g.add(st, head); G.h = .82; G.hr = .42; G.pose = k => { head.morphTargetInfluences[0] = smooth(0, 1, k); head.scale.setScalar(lerp(.86, 1.22, k)); };
   } else if (d.kind === 'lantern') {
     const pr = []; for (let i = 0; i <= 14; i++) { const u = i / 14; pr.push(new T.Vector2(.075 + .185 * Math.pow(Math.sin(Math.PI * u), .75) + (i % 2 ? .009 : 0), (u - .5) * .46)); }
@@ -401,7 +401,7 @@ function burst(p, col, n = 34) {
 const ob = new T.Object3D();
 function airStep(dt, t) {
   const fir = TREES[style].fir; airD.forEach((p, i) => { p.y -= p.v * dt; p.x += (Math.sin(t * .6 + p.a) * .3 + .16) * dt; p.z += Math.cos(t * .5 + p.a * 2) * .25 * dt; if (p.y < ground(p.x, p.z) - .1 || p.y < -.17) { const a = Math.random() * TAU, d = Math.sqrt(Math.random()) * (fir ? 6 : 3.4); p.x = Math.cos(a) * d; p.z = Math.sin(a) * d; p.y = fir ? 7.5 : 3 + Math.random() * 2; } ob.position.set(p.x, p.y, p.z); ob.rotation.set(t * p.s + p.a, t * .7 * p.s, p.a + t * p.s * .6); const sh = fir ? .42 : bloom < .1 ? .001 : 1; ob.scale.setScalar(sh); ob.updateMatrix(); air[i % 3].setMatrixAt(i / 3 | 0, ob.matrix); }); air.forEach(a => a.instanceMatrix.needsUpdate = true);
-  bits = bits.filter(b => { b.t += dt; b.d.forEach((p, i) => { p.v.y -= 3.2 * dt; p.v.multiplyScalar(Math.exp(-dt * 1.1)); p.p.addScaledVector(p.v, dt); ob.position.copy(p.p); ob.rotation.set(p.r + b.t * 3, p.r * 2 + b.t * 2, 0); ob.scale.setScalar(p.s * smooth(3.2, 2.2, b.t)); ob.updateMatrix(); b.m.setMatrixAt(i, ob.matrix); }); b.m.instanceMatrix.needsUpdate = true; if (b.t > 3.2) { scene.remove(b.m); b.m.dispose(); return false; } return true; });
+  bits = bits.filter(b => { b.t += dt; b.d.forEach((p, i) => { p.v.y -= 3.2 * dt; p.v.multiplyScalar(Math.exp(-dt * 1.1)); p.p.addScaledVector(p.v, dt); ob.position.copy(p.p); ob.rotation.set(p.r + b.t * 3, p.r * 2 + b.t * 2, 0); ob.scale.setScalar(p.s * smooth(3.2, 2.2, b.t)); ob.updateMatrix(); b.m.setMatrixAt(i, ob.matrix); }); b.m.instanceMatrix.needsUpdate = true; if (b.t > 3.2) { scene.remove(b.m); b.m.material.dispose(); b.m.dispose(); return false; } return true; });
 }
 
 /* ---------- camera, light, loop ---------- */
@@ -430,7 +430,8 @@ function step(dt) {
     if (G.k !== G.to) { G.k = clamp(G.k + Math.sign(G.to - G.k) * dt * (calm ? 9 : .85), 0, 1); G.pose(G.k); shadowsDirty = 2; }
     if (G.swing) { G.swing.rotation.z = Math.sin(t * 1.1 + G.data.slot) * .07; G.swing.rotation.x = Math.cos(t * .9 + G.data.slot * 2) * .05; G.mat.emissiveIntensity = .16 + sky.glow * .42 + (G.lit || 0) * .4 + (G.hot ? .3 : 0); }
     if (G.b && !G.free) G.b.flap(1.02 + .22 * Math.sin(t * 1.4 + G.data.slot));
-    if (G.kind !== 'butterfly' && G.born === 1) { G.hv = lerp(G.hv || 0, G.hot ? 1 : 0, 1 - Math.exp(-dt * 12)); G.g.scale.setScalar(1 + .09 * G.hv); }
+    G.loud = lerp(G.loud || 0, G.say || 0, 1 - Math.exp(-dt * 14));
+    if (G.born === 1) { if (G.free) G.free.g.scale.setScalar(G.free.size * (1 + .35 * G.loud)); else { G.hv = lerp(G.hv || 0, G.hot && !G.b ? 1 : 0, 1 - Math.exp(-dt * 12)); G.g.scale.setScalar(1 + .09 * G.hv + .16 * G.loud); } }
   }
   for (let i = flutter.length - 1; i >= 0; i--) { const b = flutter[i]; flyStep(b, dt, t); if (b.life < 0) { b.g.scale.multiplyScalar(.92); if (b.g.scale.x < .02) { scene.remove(b.g); flutter.splice(i, 1); } } }
   airStep(dt, t);
@@ -482,6 +483,8 @@ window.Garden = {
   focus(id) { view.focus = id && gifts.has(id) ? id : null; if (!view.focus) { view.atTo.set(0, 3.05, 0); view.pitchTo = .15; } else { const G = gifts.get(id), p = G.g.position; if (Math.hypot(p.x, p.z) > .6) { let y = Math.atan2(p.x, p.z), d = y - view.yawTo; d -= Math.round(d / TAU) * TAU; view.yawTo += d; } view.pitchTo = G.kind === 'lantern' ? .02 : G.kind === 'butterfly' ? .3 : .42; } view.zoomTo = 1; view.idle = 0; },
   open(id) { const G = gifts.get(id); if (!G) return; const first = G.to === 0; G.to = 1; if (!first) return; const p = G.g.position.clone().add(V(0, G.h, 0)), c = COLORS[G.data.color] || COLORS.red; if (G.kind === 'butterfly') letGo(G); setTimeout(() => { burst(p, c); if (!calm) for (let i = 0; i < 5; i++) release(wingFor(i), .3 + i * .02, p.clone(), 9 + i); }, calm ? 0 : 380); },
   seal(id) { const G = gifts.get(id); if (G) { G.to = 0; } }, hot, burst(id) { const G = gifts.get(id); G && burst(G.g.position.clone().add(V(0, G.h, 0)), COLORS[G.data.color] || COLORS.red); },
+  // A voice is heard: the gift swells with it (0 to 1) and lets go of a few petals on the loud parts.
+  say(id, v) { const G = gifts.get(id); if (!G) return; G.say = v; if (v > .62 && !calm && uT.value - (G.puff || 0) > .4) { G.puff = uT.value; burst((G.free ? G.free.pos.clone() : G.g.position.clone().add(V(0, G.h, 0))), COLORS[G.data.color] || COLORS.red, 4); } },
   screen(id) { const G = gifts.get(id); if (!G) return null; const v = (G.free ? G.free.pos.clone() : G.hit.getWorldPosition(V())); v.y += G.free ? .3 : G.hr * .8; v.project(cam); return { x: (v.x + 1) / 2 * W, y: (1 - v.y) / 2 * H, on: v.z < 1 }; },
   photo() { const old = inset; inset = { l: 0, r: 0, t: 0, b: 0 }; const d = view.dist; view.dist = 0; view.ease = 1; frame(); renderer.render(scene, cam); const p = new Promise(r => canvas.toBlob(r, 'image/png')); inset = old; view.dist = d; return p; }
 };
