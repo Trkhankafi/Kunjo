@@ -12,6 +12,7 @@ A 3D tree your friends fill with gifts. Each gift hides a message until the day 
 
 - Plant one of five trees and pick the day its gifts open: Christmas, New Year, a birthday, any day in the next year
 - Hide a message in a box, a flower, a lantern or a butterfly
+- Write it, or record a voice message of up to 1 minute
 - Every gift brings more blossom, meadow flowers and butterflies
 - Day, dusk and night, with sound if you want it
 - English and বাংলা
@@ -36,6 +37,7 @@ Run it on your computer: `npx wrangler dev`
 | `docs/scene.js` | The 3D garden |
 | `docs/app.js` | Screens and buttons |
 | `docs/store.js` | Saves trees, on the server or in the browser |
+| `docs/voice.js` | Records and plays voice messages |
 | `docs/i18n.js` | All text, English and Bangla |
 | `worker.js` | Server. Keeps messages sealed until the opening day |
 | `docs/three.min.js` | [three.js](https://threejs.org) r159, MIT license |
